@@ -27,6 +27,7 @@ function renderLogin() {
     <input name="user" placeholder="usuari" autocomplete="username" autofocus>
     <input type="password" name="password" placeholder="contrasenya" autocomplete="current-password">
     <div class="composer-row"><button class="btn">entrar</button></div>
+    <p class="meta"><a href="https://apps.meowrhino.studio/ir/foro">entrar amb la contrasenya comuna</a></p>
     <p class="meta" id="login-status"></p>
   </form>`;
   document.getElementById("login").onsubmit = async (e) => {

@@ -2,7 +2,7 @@
 // preguntas del admin + respuestas anónimas con moderación.
 
 import CONFIG from "../public/config.json";
-import { login, logout, isAdmin, getVoter } from "./auth.js";
+import { login, logout, puerta, isAdmin, getVoter } from "./auth.js";
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -25,6 +25,7 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname.startsWith("/api/")) return await api(request, env, url);
+      if (url.pathname === "/puerta") return await puerta(request, env);
       if (url.pathname.startsWith("/r2/")) return await serveMedia(env, url.pathname.slice(4));
       return env.ASSETS.fetch(request);
     } catch (err) {

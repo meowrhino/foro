@@ -9,7 +9,7 @@ routes = [
 [assets]
 directory = "public"
 binding = "ASSETS"
-run_worker_first = ["/api/*", "/r2/*"]
+run_worker_first = ["/api/*", "/r2/*", "/puerta"]
 
 [vars]
 TABLE_PREFIX = "foro_"
@@ -36,3 +36,9 @@ name = "WRITE_LIMITER"
 type = "ratelimit"
 namespace_id = "3001"
 simple = { limit = 8, period = 60 }
+
+# La puerta común (repo meowrhino/apps): cambia el pase de /puerta por quién entra.
+[[services]]
+binding = "PUERTA"
+service = "apps"
+entrypoint = "Puerta"
